@@ -42,7 +42,7 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 
 ## Key results
 
-<img src="docs/img/simulation.gif" align="right" width="355" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel">
+<img src="docs/img/simulation.gif" align="right" width="420" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel">
 
 Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
 
