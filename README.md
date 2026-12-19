@@ -15,10 +15,6 @@
   <img alt="version 1.7.1" src="https://img.shields.io/badge/version-1.7.1-lightgrey.svg">
 </p>
 
-<p align="center">
-  <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the whole campus map below showing which buildings still have power, and the legend on the right" width="700">
-</p>
-
 Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
 
 | | |
@@ -30,6 +26,10 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 | **Presented to** | Directorate of Construction and Technical Works (Yapı İşleri) |
 
 > **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. The next step is to compare the model with real outage records; until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
+
+<p align="center">
+  <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the whole campus map below showing which buildings still have power, and the legend on the right" width="700">
+</p>
 
 ## How it works
 
