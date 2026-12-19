@@ -1,8 +1,5 @@
-<h1 align="center">Outage Limits Map</h1>
-
 <p align="center">
-  <b>Energy resilience under prolonged grid outages</b><br>
-  How long can a university campus run on its own when the grid fails?
+  <img src="docs/img/hero.png" alt="Outage Limits Map: energy resilience under prolonged grid outages. How long can a university campus run on its own when the grid fails?" width="100%">
 </p>
 
 <p align="center">
@@ -19,14 +16,20 @@
 </p>
 
 <p align="center">
-  <img src="docs/panel.png" alt="The Outage Limits Map panel: set up an outage, press Start, and watch the map" width="900">
+  <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the campus map below showing which buildings still have power" width="820">
 </p>
 
-Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The case study is the campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023.
+Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
 
-The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
+| | |
+|---|---|
+| **Case** | Campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023 |
+| **Inputs** | Collected first-hand on campus: generator locations, rated power and fuel tanks, rooftop-solar output and more, from documents provided by the Directorate of Construction and Technical Works (Yapı İşleri) and the campus sustainability coordination office, with field notes and interviews |
+| **Method** | Hourly ledger of load, generator fuel, battery, solar and hydrogen; 1,000 sampled worlds (seed 2026); 336-hour horizon |
+| **Advisor** | Prof. Dr. Tuğçe Demirdelen |
+| **Presented to** | Directorate of Construction and Technical Works (Yapı İşleri) |
 
-> **Status.** These are scenario results. They are not forecasts, not measured, and **not validated** against real outages. Every input carries one of four labels: provided, assumed, synthetic or scenario. No raw campus data is in this repository.
+> **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. The next step is to compare the model with real outage records; until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
 
 ## Key results
 
@@ -42,7 +45,10 @@ Share of worlds in which the Rectorate is still running:
 Rules and the battery matter in short outages; hydrogen matters in long ones.
 
 <p align="center">
-  <img src="docs/survival-curves.png" alt="Survival curves: the share of scenario worlds still running as the outage lengthens, for each measure" width="760">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/survival-curves-dark.png">
+    <img src="docs/img/survival-curves-light.png" alt="Survival curves: the share of scenario worlds still fully served as the outage lengthens, for M1-2-3 and the Rectorate, one line per measure" width="860">
+  </picture>
 </p>
 
 The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, the decision table, the policy reading and every limit of the study.
@@ -66,7 +72,7 @@ outage-limits-map/
 ├── docs/
 │   ├── Outage-Limits-Map-Research-File.pdf   the research file
 │   ├── index.html                            the panel (one self-contained file)
-│   ├── panel.png  survival-curves.png        images used in this page
+│   └── img/                                  images used in this page
 ├── model/                                    the Python engine, the only configuration (public_config.json)
 ├── results/survival_curves_data.csv          the data behind the survival curves
 ├── tests/run_tests.py                        all tests, one command
@@ -84,7 +90,7 @@ The research file quotes results from the full model, which holds the original c
 </details>
 
 <details>
-<summary><b>Limits and next steps</b></summary>
+<summary><b>Scope and next steps</b></summary>
 
 - The model has not been compared with real outages. Real outage records (date, duration, whether fuel sufficed) are the next input needed.
 - Installed PV capacity (kWp) and hourly PV and load data from the campus side.
