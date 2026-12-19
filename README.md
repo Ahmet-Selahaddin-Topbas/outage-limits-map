@@ -17,11 +17,11 @@
 
 Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
 
-| | |
+| **Project** | Outage Limits Map (v1.7.1): a scenario-based limits map for prolonged grid outages |
 |---|---|
 | **Case** | Campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023 |
 | **Inputs** | Collected first-hand on campus: generator locations, rated power and fuel tanks, rooftop-solar output and more, from documents provided by the Directorate of Construction and Technical Works and the Sustainable Campus Coordination Office, with field notes and interviews |
-| **Method** | • Hourly resource ledger of load, generator fuel, tank, battery, solar, hydrogen and water, up to a 336-hour horizon<br>• Monte Carlo sampling of 1,000 worlds (seed 2026) over load factor, tank fill and fuel resupply; every measure runs on the same worlds<br>• Survival curves and a planning time (the hour up to which 9 in 10 worlds are still running)<br>• Side-by-side measure comparison: fuel tanker, battery, hydrogen (72 and 168 hours), solar-to-hydrogen, load reduction<br>• Relative cost ranking over sampled cost ranges (not a cost forecast)<br>• Seven building groups and the water pump station computed separately<br>• Code verification: one calculation in Python and in the browser panel, checked against each other by 111 automated tests; one real outage case replayed as a backcast |
+| **Method** | Hourly resource ledger · Monte Carlo sampling (1,000 worlds, seed 2026) · survival curves and planning time · measure comparison · relative cost ranking · verified in Python and in the browser ([details below](#methods-in-detail)) |
 | **Advisor** | Prof. Dr. Tuğçe Demirdelen |
 | **Presented to** | Directorate of Construction and Technical Works<br>Sustainable Campus Coordination Office |
 
@@ -39,6 +39,16 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
     <img src="docs/img/how-it-works-light.png" alt="How the model works in four steps: campus inputs, an hourly ledger, 1,000 sampled worlds, and the limits map" width="860">
   </picture>
 </p>
+
+### Methods in detail
+
+- Hourly resource ledger of load, generator fuel, tank, battery, solar, hydrogen and water, up to a 336-hour horizon
+- Monte Carlo sampling of 1,000 worlds (seed 2026) over load factor, tank fill and fuel resupply; every measure runs on the same worlds
+- Survival curves and a planning time (the hour up to which 9 in 10 worlds are still running)
+- Side-by-side measure comparison: fuel tanker, battery, hydrogen (72 and 168 hours), solar-to-hydrogen, load reduction
+- Relative cost ranking over sampled cost ranges (not a cost forecast)
+- Seven building groups and the water pump station computed separately
+- Code verification: one calculation in Python and in the browser panel, checked against each other by 111 automated tests; one real outage case replayed as a backcast
 
 ## Key results
 
