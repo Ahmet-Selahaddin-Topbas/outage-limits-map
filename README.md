@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the campus map below showing which buildings still have power" width="820">
+  <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the whole campus map below showing which buildings still have power, and the legend on the right" width="700">
 </p>
 
 Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
@@ -46,12 +46,10 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 
 Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
 
-Share of worlds in which the Rectorate is still running:
+**Share of worlds in which the Rectorate is still running**
 
-| Outage length | No measure | 24-hour battery | 72-hour hydrogen |
-|---|---:|---:|---:|
-| 48 hours | 64.7 % | 93.5 % | 100 % |
-| 96 hours | 16.8 % | 39.1 % | 88.4 % |
+- **At 48 hours:** 64.7 % with no measure, 93.5 % with a 24-hour battery, 100 % with 72-hour hydrogen
+- **At 96 hours:** 16.8 % with no measure, 39.1 % with a 24-hour battery, 88.4 % with 72-hour hydrogen
 
 Rules and the battery matter in short outages; hydrogen matters in long ones.
 
