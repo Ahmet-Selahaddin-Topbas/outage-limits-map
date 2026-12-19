@@ -86,14 +86,30 @@ About two minutes. 111 tests (109 without a browser): the engine's physics, the 
 
 ```
 outage-limits-map/
-├── docs/
-│   ├── Outage-Limits-Map-Research-File.pdf   the research file
-│   ├── index.html                            the panel (one self-contained file)
-│   └── img/                                  images used in this page
-├── model/                                    the Python engine, the only configuration (public_config.json)
-├── results/survival_curves_data.csv          the data behind the survival curves
-├── tests/run_tests.py                        all tests, one command
-└── requirements.txt
+├── README.md
+├── LICENSE                                MIT
+├── CITATION.cff                           how to cite this work
+├── requirements.txt
+│
+├── docs/                                  the site (GitHub Pages) and the documents
+│   ├── index.html                         the panel: one self-contained file
+│   ├── Outage-Limits-Map-Research-File.pdf
+│   └── img/                               images used in this page
+│
+├── model/                                 the Python engine
+│   ├── ersim.py                           hourly outage engine
+│   ├── econ.py                            cost layer
+│   ├── analysis.py                        sizing study: sweep, knee, decision map
+│   ├── groups.py                          building groups (M1-2-3, Rectorate, dining hall, pumps)
+│   ├── map_ledger.py                      the hour-by-hour ledger the panel shows
+│   ├── export_map_data.py                 reference data for the panel
+│   ├── export_robustness.py               1,000 sampled worlds
+│   ├── export_survival.py                 survival curves
+│   ├── public_config.json                 the campus configuration (rounded)
+│   └── data/campus_pv_rounded.csv
+│
+├── results/survival-curves.csv            the data behind the survival curves
+└── tests/run_tests.py                     all tests, one command
 ```
 To regenerate the reference data: `python model/export_map_data.py`, `python model/export_robustness.py` and `python model/export_survival.py` (written to `out/`).
 </details>

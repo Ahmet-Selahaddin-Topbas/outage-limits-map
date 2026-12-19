@@ -1,9 +1,9 @@
-"""groups: v1.1 building-group layer on top of ersim.py / econ.py / analysis.py.
+"""groups: the building-group layer on top of ersim.py, econ.py and analysis.py.
 
-Scope decisions (29 Nov 2026): no fuel resupply and no fuel transfer between sets. Every building group is fed
+Scope: no fuel resupply and no fuel transfer between sets. Every building group is fed
 only by its own sets and its own tanks. The campus is described by building groups (M1-2-3, Yemekhane, water and
 fire pumps), each seen as a 'whole building' load (peak = fraction of the sets' rated kW) and, where it applies,
-as a 'critical core' load. The v1.0 engine, cost layer and sweep are reused unchanged: one group view is one
+as a 'critical core' load. The engine, cost layer and sweep are reused unchanged: one group view is one
 run with its own fleet, load and occupancy.
 
 Comparison unit: the set-equivalent (energy and volume anchors), see set_equivalent_table().

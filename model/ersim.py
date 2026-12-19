@@ -1,12 +1,12 @@
-"""ersim: hourly outage-scan engine for the project
-'Energy Resilience Under Prolonged Grid Outages: Which Source Holds When the Grid Doesn't?'
-Version 1.0 (29 Nov 2026). Uses PLACEHOLDER / SYNTHETIC / ASSUMED inputs unless public_config.json says otherwise.
+"""ersim: the hourly outage engine.
 
-Idea: start a grid outage at every hour of the year, run it hour by hour for up to DMAX hours,
-and read the result as a function of outage duration. Service levels: serve tier 1 only,
-tiers 1+2, or tiers 1+2+3 (a pre-chosen scope, not dynamic shedding). Dispatch order each hour:
-solar direct -> battery -> hydrogen fuel cell -> generator. All stores start full.
-Cost, sizing and the knee analysis live in econ.py / run_v1.py. Outside the model: equipment failure,\ninverter/tank effects, sub-hourly dynamics (UPS ride-through), dynamic optimisation.
+Starts a grid outage at every hour of the year, runs it hour by hour for up to DMAX hours (336 = 14 days) and reads
+the result as a function of outage duration. Service levels: tier 1 only, tiers 1+2, or tiers 1+2+3 (a scope chosen
+in advance, not dynamic shedding). Dispatch order each hour: solar direct -> battery -> hydrogen fuel cell -> generator.
+All stores start full unless a scenario says otherwise. Inputs come from public_config.json (campus inputs, rounded).
+
+Cost, sizing and the knee analysis live in econ.py and analysis.py. Not modelled: equipment failure, inverter and
+tank effects, sub-hourly dynamics (UPS ride-through) and dynamic optimisation.
 """
 import json, os
 import numpy as np

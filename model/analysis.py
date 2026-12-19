@@ -1,6 +1,6 @@
-"""analysis: the v1.0 study pipeline (sweep -> cost -> knee -> decision map -> checks).
-Built on ersim.py (physics) and econ.py (cost). Every function takes a config dict, so the same code runs the campus
-case and the fictional 'Campus B' demonstration. All outputs are data frames; figures are drawn in figures_v1.py."""
+"""analysis: the study pipeline (sweep -> cost -> knee -> decision map -> checks).
+Built on ersim.py (physics) and econ.py (cost). Every function takes a config dict, so the same code can run any
+campus configuration. All outputs are data frames."""
 import copy
 import numpy as np
 import pandas as pd

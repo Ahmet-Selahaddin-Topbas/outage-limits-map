@@ -1,4 +1,4 @@
-"""econ: cost layer, equal-unit sizing and knee analysis for the campus outage model (v1.0).
+"""econ: cost layer, equal-unit sizing and knee analysis for the campus outage model.
 
 Everything is in US dollars (FX 1 USD = 50.37 TRY, BloombergHT 13 Nov 2026) and in DELIVERED electricity
 (kWh_e at the load) so that generator, battery and hydrogen are compared on the same basis:

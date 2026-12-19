@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Outage Limits Map: Energy Resilience Under Prolonged Grid Outages"
+type: software
+version: 1.7.1
+date-released: 2026-12-19
+license: MIT
+authors:
+  - family-names: Topbas
+    given-names: Ahmet Selahaddin
+    affiliation: "Adana Alparslan Türkeş Science and Technology University"
+repository-code: "https://github.com/Ahmet-Selahaddin-Topbas/outage-limits-map"
+abstract: >-
+  A scenario-based limits map for a university campus in a prolonged grid outage.
+  An hourly ledger of load, generator fuel, battery, solar and hydrogen is run over
+  1,000 sampled worlds to show how many hours each building keeps its power and how
+  much each measure extends that time. Campus inputs were collected first-hand and
+  are published in rounded form.
+keywords:
+  - energy resilience
+  - grid outage
+  - decision support
+  - scenario analysis
+  - hydrogen
+  - microgrid
