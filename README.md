@@ -31,6 +31,23 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 
 > **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. The next step is to compare the model with real outage records; until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
 
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.png">
+    <img src="docs/img/how-it-works-light.png" alt="How the model works in four steps: campus inputs, an hourly ledger, 1,000 sampled worlds, and the limits map" width="860">
+  </picture>
+</p>
+
+## An outage, hour by hour
+
+<p align="center">
+  <img src="docs/img/simulation.gif" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel" width="520">
+</p>
+
+Each building changes colour as its power chain (generator, fuel, battery, hydrogen) runs out. Open the panel and press *Start the outage* to try other settings.
+
 ## Key results
 
 Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
@@ -90,11 +107,11 @@ The research file quotes results from the full model, which holds the original c
 </details>
 
 <details>
-<summary><b>Scope and next steps</b></summary>
+<summary><b>Next steps</b></summary>
 
-- The model has not been compared with real outages. Real outage records (date, duration, whether fuel sufficed) are the next input needed.
-- Installed PV capacity (kWp) and hourly PV and load data from the campus side.
-- Trying the panel with a first-time user, and testing the decision table with decision-makers in a half-hour session (authority to order fuel at night, separating a circuit inside a building). This checks that the table is understood; it is not a validation.
+- Compare the model with real outage records (date, duration, whether fuel sufficed).
+- Add installed PV capacity (kWp) and hourly PV and load data from the campus side.
+- Try the panel with a first-time user, and test the decision table with decision-makers in a half-hour session (authority to order fuel at night, separating a circuit inside a building).
 </details>
 
 ## License
