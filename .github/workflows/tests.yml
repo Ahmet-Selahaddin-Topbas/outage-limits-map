@@ -18,5 +18,5 @@ jobs:
           cache: pip
       - name: Install requirements
         run: pip install -r requirements.txt
-      - name: Run the tests (the in-browser test is skipped: no browser is installed)
+      - name: "Run the tests (the in-browser test is skipped, no browser is installed)"
         run: python tests/run_tests.py
