@@ -1,0 +1,4 @@
+numpy
+pandas
+# optional, for the in-browser test of the page:
+# playwright

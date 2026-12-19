@@ -1,0 +1,96 @@
+<h1 align="center">Outage Limits Map</h1>
+
+<p align="center">
+  <b>Energy resilience under prolonged grid outages</b><br>
+  How long can a university campus run on its own when the grid fails?
+</p>
+
+<p align="center">
+  <a href="docs/Outage-Limits-Map-Research-File.pdf"><b>Research file (PDF)</b></a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/outage-limits-map/"><b>Open the panel</b></a> &nbsp;·&nbsp;
+  <a href="#key-results">Key results</a> &nbsp;·&nbsp;
+  <a href="#run-it-yourself">Run it yourself</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Ahmet-Selahaddin-Topbas/outage-limits-map/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/Ahmet-Selahaddin-Topbas/outage-limits-map/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg">
+  <img alt="version 1.7.1" src="https://img.shields.io/badge/version-1.7.1-lightgrey.svg">
+</p>
+
+<p align="center">
+  <img src="docs/panel.png" alt="The Outage Limits Map panel: set up an outage, press Start, and watch the map" width="900">
+</p>
+
+Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The case study is the campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023.
+
+The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
+
+> **Status.** These are scenario results. They are not forecasts, not measured, and **not validated** against real outages. Every input carries one of four labels: provided, assumed, synthetic or scenario. No raw campus data is in this repository.
+
+## Key results
+
+Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
+
+Share of worlds in which the Rectorate is still running:
+
+| Outage length | No measure | 24-hour battery | 72-hour hydrogen |
+|---|---:|---:|---:|
+| 48 hours | 64.7 % | 93.5 % | 100 % |
+| 96 hours | 16.8 % | 39.1 % | 88.4 % |
+
+Rules and the battery matter in short outages; hydrogen matters in long ones.
+
+<p align="center">
+  <img src="docs/survival-curves.png" alt="Survival curves: the share of scenario worlds still running as the outage lengthens, for each measure" width="760">
+</p>
+
+The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, the decision table, the policy reading and every limit of the study.
+
+## Run it yourself
+
+**Panel.** Open `docs/index.html` in a browser (one file, no server, works offline). Choose the five settings at the top and press *Start the outage*.
+
+**Tests.**
+```
+pip install -r requirements.txt
+python tests/run_tests.py
+```
+About two minutes. 111 tests (109 without a browser): the engine's physics, the page's ledger against the full engine, the 520 reference scenarios stored in the page reproduced exactly, the 1,000-world robustness table, the reorder rule and the rounding rules. With Playwright and Chrome installed (`pip install playwright && playwright install chromium`) the page is also run in a real browser; without a browser that test prints `SKIP`.
+
+<details>
+<summary><b>Repository layout</b></summary>
+
+```
+outage-limits-map/
+├── docs/
+│   ├── Outage-Limits-Map-Research-File.pdf   the research file
+│   ├── index.html                            the panel (one self-contained file)
+│   ├── panel.png  survival-curves.png        images used in this page
+├── model/                                    the Python engine, the only configuration (public_config.json)
+├── results/survival_curves_data.csv          the data behind the survival curves
+├── tests/run_tests.py                        all tests, one command
+└── requirements.txt
+```
+To regenerate the reference data: `python model/export_map_data.py`, `python model/export_robustness.py` and `python model/export_survival.py` (written to `out/`).
+</details>
+
+<details>
+<summary><b>What was rounded, and how to read the numbers</b></summary>
+
+Campus-provided inputs were rounded before the model saw them. Generator sets of a building are pooled and their rated power rounded to 50 kW; floor areas to 500 m² (roof footprints to 100 m²); fuel tank litres to 50 L; the campus monthly mean load to 10 kW; measured PV and grid figures to two significant digits; water, fire-water, hydrant and PV-capacity figures to one significant digit. Building outlines come from OpenStreetMap; roads and extra outlines are traced. Fractional kVA values in the configuration (for example 520.83) come from dividing the rounded power by 0.8 and by the number of sets.
+
+The research file quotes results from the full model, which holds the original campus data. The panel runs on the rounded inputs and differs from the full model by at most 7 hours (8 %) in the median first outage and by at most 4 percentage points in the shares of worlds reaching 48 and 96 hours; the page states this at the bottom. For the survival curves alone the gap is at most 2 hours and 2.5 percentage points. Cost appears only as a relative ranking.
+</details>
+
+<details>
+<summary><b>Limits and next steps</b></summary>
+
+- The model has not been compared with real outages. Real outage records (date, duration, whether fuel sufficed) are the next input needed.
+- Installed PV capacity (kWp) and hourly PV and load data from the campus side.
+- Trying the panel with a first-time user, and testing the decision table with decision-makers in a half-hour session (authority to order fuel at night, separating a circuit inside a building). This checks that the table is understood; it is not a validation.
+</details>
+
+## License
+
+MIT, see [LICENSE](LICENSE). The model, code, documents and figures may be used and shared with the copyright notice kept. The results are scenario results, not forecasts, and come without any warranty.

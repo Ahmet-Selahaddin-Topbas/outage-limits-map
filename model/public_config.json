@@ -1,0 +1,619 @@
+{
+ "meta": {
+  "name": "Campus model configuration, public version (rounded inputs)",
+  "version": "public-1.0",
+  "note": "Every campus-provided value in this file is rounded (see README). Labels: provided / assumed / synthetic. null = unknown (never zero)."
+ },
+ "equal_stored_energy_kwh": 20000,
+ "indicators": {
+  "diesel_kg_co2_per_litre": 2.68,
+  "h2_lhv_kwh_per_kg": 33.3,
+  "water_kg_per_kg_h2": 9.0,
+  "origin": "literature value",
+  "h2_density_kg_m3": {
+   "350bar": 24.0,
+   "700bar": 40.0,
+   "origin": "assumed"
+  }
+ },
+ "weather": {
+  "t_ref_c": 20.0,
+  "heat_wave_add_c": 8.0,
+  "origin": "synthetic"
+ },
+ "tiers": {
+  "K1": {
+   "name": "labs & servers (+ hydrophor pumps)",
+   "base_kw": 110.0,
+   "cool_kw_per_c": 3.0,
+   "profile": "flat",
+   "origin": "assumed"
+  },
+  "K2": {
+   "name": "dining",
+   "base_kw": 15.0,
+   "cool_kw_per_c": 0.8,
+   "profile": "meals",
+   "meal_add_kw": 50.0,
+   "origin": "assumed"
+  },
+  "K3": {
+   "name": "classroom cooling",
+   "base_kw": 30.0,
+   "cool_kw_per_c": 12.0,
+   "profile": "weekday_day",
+   "origin": "assumed"
+  }
+ },
+ "occupancy_persons": {
+  "K1": {
+   "low": 80,
+   "mid": 150,
+   "high": 300,
+   "profile": "flat",
+   "origin": "assumed"
+  },
+  "K2": {
+   "low": 300,
+   "mid": 800,
+   "high": 1500,
+   "profile": "meals",
+   "origin": "assumed"
+  },
+  "K3": {
+   "low": 1000,
+   "mid": 2500,
+   "high": 5000,
+   "profile": "weekday_day",
+   "origin": "assumed"
+  }
+ },
+ "sources": {
+  "generator": {
+   "kw": 550.0,
+   "l_per_kwh": 0.27,
+   "origin": "assumed"
+  },
+  "solar": {
+   "kwp": 800.0,
+   "origin": "assumed"
+  },
+  "battery": {
+   "kw": 600.0,
+   "eta": 0.92,
+   "origin": "assumed"
+  },
+  "hydrogen": {
+   "ely_kw": 250.0,
+   "eta_ely": 0.65,
+   "fc_kw": 550.0,
+   "eta_fc": 0.5,
+   "buffer_batt_kwh": 300.0,
+   "buffer_batt_kw": 300.0,
+   "origin": "assumed"
+  }
+ },
+ "water_fire": {
+  "central_tank_t": 1000.0,
+  "monthly_use_m3": 4000.0,
+  "fire_tank_t": 500.0,
+  "hydrants": 30.0,
+  "outage_water_use_fraction": {
+   "low": 0.5,
+   "mid": 1.0,
+   "high": 1.0
+  },
+  "fire_pump_l_per_h": {
+   "low": 20,
+   "mid": 30,
+   "high": 45
+  },
+  "fire_pump_hours_to_cover": 6,
+  "origin": "provided"
+ },
+ "pv_usable_in_outage": false,
+ "refuel_variant_hour": 72,
+ "include_planned_nodes": false,
+ "nodes": [
+  {
+   "id": "N_TRF",
+   "label": "Transformer / grid interface",
+   "kind": "infrastructure",
+   "status": "map label only",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": "N02",
+   "verified": false
+  },
+  {
+   "id": "N_GEN",
+   "label": "Generators",
+   "kind": "generator",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_GTK",
+   "label": "Generator fuel tanks",
+   "kind": "generator_fuel",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_PV",
+   "label": "Solar",
+   "kind": "solar",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_BAT",
+   "label": "Battery storage",
+   "kind": "battery",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_H2",
+   "label": "Hydrogen",
+   "kind": "hydrogen",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_SRV",
+   "label": "Server protection places",
+   "kind": "load_point",
+   "status": "unknown",
+   "tier": "1",
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_FIRE",
+   "label": "Fire-fighting area",
+   "kind": "load_point",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_ASM",
+   "label": "Earthquake assembly area",
+   "kind": "load_point",
+   "status": "unknown",
+   "tier": null,
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  },
+  {
+   "id": "N_EV",
+   "label": "EV charging",
+   "kind": "load_point",
+   "status": "unknown",
+   "tier": "NC",
+   "load_kw": null,
+   "params": {},
+   "map_ref": null,
+   "verified": false
+  }
+ ],
+ "scope": {
+  "fuel_resupply": false,
+  "fuel_transfer_between_sets": false,
+  "origin": "",
+  "pv_in_outage_default": false
+ },
+ "building_peak_fraction_of_rated": {
+  "low": 0.4,
+  "mid": 0.6,
+  "high": 1.0,
+  "origin": "assumed"
+ },
+ "tank_l_per_kva": {
+  "low": 1.0,
+  "mid": 1.6,
+  "high": 2.4,
+  "origin": "provided"
+ },
+ "hydrophor_kw": 20.0,
+ "groups": [
+  {
+   "id": "LAB",
+   "name": "M1-2-3: labs, servers, classrooms",
+   "sets": [
+    {
+     "kva": 520.8333333333334,
+     "n": 3
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_tiers": [
+    "K1",
+    "K3"
+   ],
+   "core_tiers": [
+    "K1"
+   ],
+   "persons_tiers": [
+    "K1",
+    "K3"
+   ],
+   "tank_l_total": 2500,
+   "m2_closed": 35000,
+   "core_share_of_mean": 0.25
+  },
+  {
+   "id": "DIN",
+   "name": "Yemekhane: dining hall",
+   "sets": [
+    {
+     "kva": 562.5,
+     "n": 2
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "assumed",
+   "shape_tiers": [
+    "K2"
+   ],
+   "core_tiers": [
+    "K2"
+   ],
+   "persons_tiers": [
+    "K2"
+   ],
+   "tank_l_total": 1700,
+   "m2_closed": 11500
+  },
+  {
+   "id": "PMP",
+   "name": "Water and fire pumps",
+   "sets": [
+    {
+     "kva": 250.0,
+     "n": 1
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "fixed_kw": {
+    "low": 15,
+    "mid": 20,
+    "high": 40
+   },
+   "fixed_kw_origin": "assumed",
+   "persons_tiers": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "tank_l_total": 350
+  }
+ ],
+ "views": [
+  {
+   "id": "LAB-whole",
+   "group": "LAB",
+   "kind": "whole",
+   "label": "M1-2-3, whole building"
+  },
+  {
+   "id": "LAB-core",
+   "group": "LAB",
+   "kind": "core",
+   "label": "M1-2-3, critical part only (scenario: 25 % of the load)"
+  },
+  {
+   "id": "DIN-whole",
+   "group": "DIN",
+   "kind": "whole",
+   "label": "Yemekhane, whole building"
+  },
+  {
+   "id": "DIN-core",
+   "group": "DIN",
+   "kind": "core",
+   "label": "Yemekhane, dining service"
+  },
+  {
+   "id": "PMP",
+   "group": "PMP",
+   "kind": "pump",
+   "label": "Water and fire pumps"
+  }
+ ],
+ "groups_extra": [
+  {
+   "id": "REK",
+   "name": "Rektörlük: Rectorate (administration)",
+   "short": "Rektörlük",
+   "sets": [
+    {
+     "kva": 562.5,
+     "n": 2
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_parts": [
+    {
+     "profile": "flat",
+     "base_kw": 35.0,
+     "cool_kw_per_c": 0.8
+    },
+    {
+     "profile": "weekday_day",
+     "base_kw": 60.0,
+     "cool_kw_per_c": 6.0
+    }
+   ],
+   "shape_origin": "assumed",
+   "persons_tiers": [],
+   "tank_l_total": 1700,
+   "m2_closed": 16500
+  },
+  {
+   "id": "ILT",
+   "name": "İLTEM: Central Research Laboratory",
+   "short": "İLTEM",
+   "sets": [
+    {
+     "kva": 562.5,
+     "n": 1
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_parts": [
+    {
+     "profile": "flat",
+     "base_kw": 80.0,
+     "cool_kw_per_c": 2.5
+    },
+    {
+     "profile": "weekday_day",
+     "base_kw": 40.0,
+     "cool_kw_per_c": 3.0
+    }
+   ],
+   "shape_origin": "assumed",
+   "persons_tiers": [],
+   "tank_l_total": 850,
+   "m2_closed": 3000,
+   "intensity_factor": {
+    "low": 0.5,
+    "mid": 1.0,
+    "high": 4.0
+   },
+   "intensity_origin": "assumed"
+  },
+  {
+   "id": "YAD",
+   "name": "YADYO: School of Foreign Languages",
+   "short": "YADYO",
+   "sets": [
+    {
+     "kva": 437.5,
+     "n": 1
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_parts": [
+    {
+     "profile": "flat",
+     "base_kw": 20.0,
+     "cool_kw_per_c": 0.6
+    },
+    {
+     "profile": "weekday_day",
+     "base_kw": 40.0,
+     "cool_kw_per_c": 6.5
+    }
+   ],
+   "shape_origin": "assumed",
+   "persons_tiers": [],
+   "tank_l_total": 800,
+   "m2_closed": 11000
+  },
+  {
+   "id": "LIB",
+   "name": "Kütüphane: University Library",
+   "short": "Kütüphane",
+   "sets": [
+    {
+     "kva": 562.5,
+     "n": 1
+    }
+   ],
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_parts": [
+    {
+     "profile": "flat",
+     "base_kw": 25.0,
+     "cool_kw_per_c": 0.8
+    },
+    {
+     "profile": "long_day",
+     "base_kw": 55.0,
+     "cool_kw_per_c": 5.5
+    }
+   ],
+   "shape_origin": "assumed",
+   "persons_tiers": [],
+   "tank_l_total": 850,
+   "m2_closed": 6000,
+   "projected": true
+  },
+  {
+   "id": "HAV",
+   "name": "Havacılık ve Uzay Bilimleri Fakültesi 1. Etap (under construction: projection)",
+   "short": "Havacılık",
+   "sets": [
+    {
+     "kva": 406.25,
+     "n": 2
+    }
+   ],
+   "tank_l_total": 1550,
+   "m2_closed": 6000,
+   "projected": true,
+   "sets_status": "provided (rounded)",
+   "mapping_status": "provided",
+   "shape_parts": [
+    {
+     "profile": "flat",
+     "base_kw": 30.0,
+     "cool_kw_per_c": 0.8
+    },
+    {
+     "profile": "weekday_day",
+     "base_kw": 65.0,
+     "cool_kw_per_c": 8.0
+    }
+   ],
+   "shape_origin": "assumed",
+   "persons_tiers": []
+  }
+ ],
+ "views_extra": [
+  {
+   "id": "REK-whole",
+   "group": "REK",
+   "kind": "whole",
+   "label": "Rektörlük: Rectorate (administration), whole building"
+  },
+  {
+   "id": "ILT-whole",
+   "group": "ILT",
+   "kind": "whole",
+   "label": "İLTEM: Central Research Laboratory, whole building"
+  },
+  {
+   "id": "YAD-whole",
+   "group": "YAD",
+   "kind": "whole",
+   "label": "YADYO: School of Foreign Languages, whole building"
+  },
+  {
+   "id": "LIB-whole",
+   "group": "LIB",
+   "kind": "whole",
+   "label": "Kütüphane: University Library, whole building"
+  },
+  {
+   "id": "HAV-whole",
+   "group": "HAV",
+   "kind": "whole",
+   "label": "Havacılık ve Uzay Bilimleri Fakültesi (projection), whole building"
+  }
+ ],
+ "load_calibration": {
+  "basis": "",
+  "campus_closed_m2_total": 103500,
+  "campus_monthly_mean_kw": [
+   720,
+   550,
+   500,
+   400,
+   310,
+   500,
+   580,
+   600,
+   610,
+   400,
+   null,
+   null
+  ],
+  "nov_dec_fill": "",
+  "intensity_factor": {
+   "low": 0.5,
+   "mid": 1.0,
+   "high": 2.0
+  },
+  "intensity_origin": "assumed",
+  "origin": "provided",
+  "m2_denominator_note": "",
+  "method_source": ""
+ },
+ "tank_fill": {
+  "low": 0.8,
+  "mid": 0.9,
+  "high": 1.0,
+  "origin": "assumed"
+ },
+ "pv_buildings": {
+  "status": "assumed",
+  "kwp_total": 800.0,
+  "split_rule": "",
+  "buildings": [
+   {
+    "name": "Rektörlük",
+    "group": "REK",
+    "footprint_m2": 5200
+   },
+   {
+    "name": "YADYO",
+    "group": "YAD",
+    "footprint_m2": 3000
+   },
+   {
+    "name": "Mühendislik 2.Etap A Blok",
+    "group": "LAB",
+    "footprint_m2": 1300
+   },
+   {
+    "name": "Mühendislik 2.Etap B Blok",
+    "group": "LAB",
+    "footprint_m2": 1200
+   }
+  ],
+  "fifth_building_note": "",
+  "campus_pv_note": ""
+ },
+ "fleet": {
+  "n_generators_total": 6,
+  "n_generators_serving_critical": 2,
+  "tank_litres": {
+   "low": 600,
+   "mid": 1500,
+   "high": 2500
+  },
+  "sizes_kw": [
+   800,
+   500
+  ],
+  "origin": "assumed: generic illustrative fleet used only by the v1.0 pooled-fleet self-tests; not campus data"
+ }
+}
