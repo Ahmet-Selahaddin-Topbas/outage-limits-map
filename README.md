@@ -40,15 +40,9 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
   </picture>
 </p>
 
-## An outage, hour by hour
-
-<p align="center">
-  <img src="docs/img/simulation.gif" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel" width="520">
-</p>
-
-Each building changes colour as its power chain (generator, fuel, battery, hydrogen) runs out. Open the panel and press *Start the outage* to try other settings.
-
 ## Key results
+
+<img src="docs/img/simulation.gif" align="right" width="330" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel">
 
 Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
 
@@ -60,6 +54,10 @@ Share of worlds in which the Rectorate is still running:
 | 96 hours | 16.8 % | 39.1 % | 88.4 % |
 
 Rules and the battery matter in short outages; hydrogen matters in long ones.
+
+The map on the right shows the first 120 hours of an outage with no backup added: each building turns from green to pink as its power chain (generator, fuel, battery, hydrogen) runs out.
+
+<br clear="right">
 
 <p align="center">
   <picture>
@@ -76,6 +74,8 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 
 **Tests.**
 ```
+git clone https://github.com/Ahmet-Selahaddin-Topbas/outage-limits-map.git
+cd outage-limits-map
 pip install -r requirements.txt
 python tests/run_tests.py
 ```
