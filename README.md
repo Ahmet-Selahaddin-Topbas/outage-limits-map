@@ -78,7 +78,7 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 
 ## Run it yourself
 
-**Panel.** Open `docs/index.html` in a browser (one file, no server, works offline). Choose the five settings at the top and press *Start the outage*.
+**Panel.** Use the [online panel](https://ahmet-selahaddin-topbas.github.io/outage-limits-map/), or run it on your own computer: on this page choose *Code → Download ZIP*, unzip it and double-click `docs/index.html` (one file, no server, works offline). Choose the five settings at the top and press *Start the outage*.
 
 **Tests.**
 ```
