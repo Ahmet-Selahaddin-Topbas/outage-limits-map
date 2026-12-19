@@ -20,10 +20,10 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 | | |
 |---|---|
 | **Case** | Campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023 |
-| **Inputs** | Collected first-hand on campus: generator locations, rated power and fuel tanks, rooftop-solar output and more, from documents provided by the Directorate of Construction and Technical Works (Yapı İşleri) and the campus sustainability coordination office, with field notes and interviews |
-| **Method** | Hourly ledger of load, generator fuel, battery, solar and hydrogen; 1,000 sampled worlds (seed 2026); 336-hour horizon |
+| **Inputs** | Collected first-hand on campus: generator locations, rated power and fuel tanks, rooftop-solar output and more, from documents provided by the Directorate of Construction and Technical Works and the Sustainable Campus Coordination Office, with field notes and interviews |
+| **Method** | • Hourly resource ledger of load, generator fuel, tank, battery, solar, hydrogen and water, up to a 336-hour horizon<br>• Monte Carlo sampling of 1,000 worlds (seed 2026) over load factor, tank fill and fuel resupply; every measure runs on the same worlds<br>• Survival curves and a planning time (the hour up to which 9 in 10 worlds are still running)<br>• Side-by-side measure comparison: fuel tanker, battery, hydrogen (72 and 168 hours), solar-to-hydrogen, load reduction<br>• Relative cost ranking over sampled cost ranges (not a cost forecast)<br>• Seven building groups and the water pump station computed separately<br>• Code verification: one calculation in Python and in the browser panel, checked against each other by 111 automated tests; one real outage case replayed as a backcast |
 | **Advisor** | Prof. Dr. Tuğçe Demirdelen |
-| **Presented to** | Directorate of Construction and Technical Works (Yapı İşleri) |
+| **Presented to** | Directorate of Construction and Technical Works<br>Sustainable Campus Coordination Office |
 
 > **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. The next step is to compare the model with real outage records; until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
 
