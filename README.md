@@ -153,6 +153,7 @@ outage-limits-map/
 ├── README.md
 ├── LICENSE                                MIT
 ├── CITATION.cff                           how to cite this work
+├── AI_USE.md                              how an AI assistant was used
 ├── requirements.txt
 │
 ├── docs/                                  the site (GitHub Pages) and the documents
@@ -172,6 +173,7 @@ outage-limits-map/
 │   ├── public_config.json                 the campus configuration (rounded)
 │   └── data/campus_pv_rounded.csv
 │
+├── journal/                               what was done and why, one numbered page per period
 ├── results/survival-curves.csv            the data behind the survival curves
 └── tests/run_tests.py                     all tests, one command
 ```
