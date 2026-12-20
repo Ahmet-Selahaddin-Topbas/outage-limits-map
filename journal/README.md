@@ -1,6 +1,6 @@
 # Journal
 
-What was done and why, period by period. Each numbered page has two parts: the **Process Journal** (what was done: *Done*, *Decision*, *Status*; a report written from the project record) and the **Minarai Notes** (why it was done, and what changed in the author's thinking, in the author's own words; *minarai* means apprentice). The notes were told in conversation and arranged into this template with an AI assistant, as close to the author's words as possible (see [AI_USE.md](../AI_USE.md)).
+What was done and why, period by period. Each numbered page has two parts: the **Process Journal** (what was done: *Done*, *Decision*, *Status*; a report written from the project record) and the **Minarai Notes** (why it was done, and what changed in the author's thinking, in the author's own words; *minarai* (見習い) means apprentice). The notes were told in conversation and arranged into this template with an AI assistant, as close to the author's words as possible (see [AI_USE.md](../AI_USE.md)).
 
 The record runs from 20 April 2026 to 20 December 2026 (version 1.7.1). The early months are grouped into bounded periods; from 9 November each week has its own entry. The early periods were reconstructed afterwards from memory and project documents, so their date ranges are approximate; later entries are rebuilt from the project record. The Minarai Notes give the author’s own reasons, in the author’s own words, organised with an AI assistant.
 
