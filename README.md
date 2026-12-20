@@ -29,11 +29,16 @@ Outage Limits Map answers with a distribution, not a single number. Each outage 
 
 ## Start here
 
-| If you want to… | Time | Go to |
-|---|---|---|
-| **See it** | 2 min | Open the [online panel](https://ahmet-selahaddin-topbas.github.io/outage-limits-map/), choose a ready-made scenario and press *Start the outage* |
-| **Understand it** | 5 min | Read [How it works](#how-it-works) and [Key results](#key-results) below |
-| **Check it** | 15 min | Read the [research file](docs/Outage-Limits-Map-Research-File.pdf) and [run the tests](#run-it-yourself) |
+Read in this order. Each step stands on its own, so stop whenever you have what you need.
+
+| Step | Read | What you get | Time |
+|---|---|---|---|
+| **1** | [The online panel](https://ahmet-selahaddin-topbas.github.io/outage-limits-map/) | Choose a ready-made scenario, press *Start the outage* and watch what runs out, and when | 2 min |
+| **2** | [How it works](#how-it-works) and [Key results](#key-results), below on this page | The method in four steps and the headline numbers | 5 min |
+| **3** | [Research file (PDF)](docs/Outage-Limits-Map-Research-File.pdf) | The full method, the decision table and every limit of the study | 15 min |
+| **4** | [Model and tests](#run-it-yourself) | The Python engine; one command runs all 111 tests | 15 min |
+| **5** | [journal/](journal/) | How the project came about, period by period: what was done and why | 10 min |
+| **6** | [AI_USE.md](AI_USE.md) | How an AI assistant was used, and where it was not | 2 min |
 
 ## At a glance
 
@@ -122,15 +127,15 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 
 ## Where things are
 
-| Folder or file | What it holds |
-|---|---|
-| `docs/` | The panel (`index.html`, one self-contained file), the research file (PDF) and the images used on this page |
-| `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
-| `results/` | The data behind the survival curves |
-| `tests/` | All 111 tests, one command |
-| `journal/` | **What was done and why**, period by period. Each numbered page has a Process Journal (what was done) and Minarai Notes (why, in the author's own words; *minarai* means apprentice). The early periods were reconstructed afterwards, so their date ranges are approximate |
-| `AI_USE.md` | How an AI assistant was used in this project, and where it was not |
-| `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
+| Step | Folder or file | What it holds |
+|---|---|---|
+| 1, 3 | `docs/` | The panel (`index.html`, one self-contained file), the research file (PDF) and the images used on this page |
+| 4 | `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
+| 4 | `tests/` | All 111 tests, one command |
+| 4 | `results/` | The data behind the survival curves |
+| 5 | `journal/` | **What was done and why**, period by period. Each numbered page has a Process Journal (what was done) and Minarai Notes (why, in the author's own words; *minarai* means apprentice). The early periods were reconstructed afterwards, so their date ranges are approximate |
+| 6 | `AI_USE.md` | How an AI assistant was used in this project, and where it was not |
+| – | `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
 
 ## Run it yourself
 
