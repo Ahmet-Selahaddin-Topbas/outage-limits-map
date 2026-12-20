@@ -128,8 +128,7 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 | `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
 | `results/` | The data behind the survival curves |
 | `tests/` | All 111 tests, one command |
-| `process_journal/` | **What was done.** One dated file per period, weekly from 9 November. The early periods were reconstructed afterwards, so their date ranges are approximate |
-| `minarai_notes/` | **Why it was done**, and what changed in the author's thinking, in the author's own words. *Minarai* (見習い) means apprentice |
+| `journal/` | **What was done and why**, period by period. Each numbered page has a Process Journal (what was done) and Minarai Notes (why, in the author's own words; *minarai* means apprentice). The early periods were reconstructed afterwards, so their date ranges are approximate |
 | `AI_USE.md` | How an AI assistant was used in this project, and where it was not |
 | `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
 
