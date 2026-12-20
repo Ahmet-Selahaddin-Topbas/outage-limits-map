@@ -39,13 +39,14 @@ Outage Limits Map answers with a distribution, not a single number. Each outage 
 
 | **Project** | Outage Limits Map (v1.7.1): a scenario-based limits map for prolonged grid outages |
 |---|---|
+| **Type** | Applied, field-based research on one campus: inputs gathered in person, and one real campus outage replayed against the model |
 | **Case** | Campus of Adana Alparslan Türkeş Science and Technology University (ATÜ), Türkiye, after the earthquake of 6 February 2023 |
 | **Inputs** | Collected first-hand on campus: generator locations, rated power and fuel tanks, rooftop-solar output and more, from documents provided by the Directorate of Construction and Technical Works and the Sustainable Campus Coordination Office, with field notes and interviews |
 | **Method** | Hourly resource ledger · Monte Carlo sampling (1,000 worlds, seed 2026) · survival curves and planning time · measure comparison · relative cost ranking · verified in Python and in the browser ([details below](#methods-in-detail)) |
 | **Advisor** | Prof. Dr. Tuğçe Demirdelen |
 | **Presented to** | Directorate of Construction and Technical Works<br>Sustainable Campus Coordination Office |
 
-> **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. The next step is to compare the model with real outage records; until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
+> **Status.** A working prototype with a documented method and an automated test suite. The results are scenario results, not forecasts. One real campus outage has been replayed against the model; a systematic comparison with more real outages is the next step. Until then it should be read as a limits map, not as a measurement. This repository publishes the campus inputs in rounded form (see *What was rounded* below); the original records are not published here.
 
 <p align="center">
   <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the whole campus map below showing which buildings still have power, and the legend on the right" width="700">
@@ -63,10 +64,16 @@ Outage Limits Map answers with a distribution, not a single number. Each outage 
 **It does not**
 
 - Forecast. Results are scenarios, read as a limits map, not as a measurement
-- Claim to match real outage records yet. That comparison is the next step
+- Claim a full comparison with real outages. One real campus outage was replayed; the rest is the next step
 - Forecast costs. Cost appears only as a relative ranking
 - Decide for anyone. It supports a decision; it does not make it
 - Publish the original campus records. Inputs here are rounded
+
+### Real outages: what was replayed, and what was not
+
+One real outage on campus was replayed as a backcast: a three-day summer outage at one building, reported orally. The generator ran, the building was lightly loaded, and one refuelling was needed. The inputs were written down before the run and not changed, and the real result stayed inside the model's range, at its lower edge. This is a consistency check on one case, not a full comparison with real outages.
+
+Three published outages were not replayed. Their sources do not state together what a replay needs: the generator's rated power, the load and the tank. It was a choice not to run them on incomplete inputs, so that weak inputs would not blur the results of the core model. Adding them needs those inputs from the sources or from the campuses concerned.
 
 ## How it works
 
