@@ -1,13 +1,14 @@
-"""Survival curves (v1.7.1): python model/export_survival.py -> out/survival.json (rounded public inputs, the same data the page draws).
+"""Survival curves (v1.7.1): python model/export_survival.py -> out/survival.json (the data the page draws) and results/survival-curves.csv (the same curves as a table), both from the rounded public inputs.
 The decision-table picture: for every measure and each reference building, the share of the 1,000 sampled worlds (seed 2026) still fully served at hour t, t = 0..336.
 Same ledger, same worlds as export_robustness.py; nothing new is modelled. Worlds that did not run out inside 336 h are censored.
 Scenario results under assumed inputs, not forecasts, not validated.
 The relative cost band (24 h battery = 1.0) is copied from the full model's decision table; the cost draws are not part of this package."""
-import json, os, sys
+import csv, io, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
 import export_robustness as ER
 OUT = os.path.join(HERE, "..", "out")
+CSV_PATH = os.path.join(HERE, "..", "results", "survival-curves.csv")
 class PM: PUBLIC = True
 from map_ledger import ledger
 
@@ -63,9 +64,35 @@ def compute():
     return R
 
 
+CSV_LABELS = [("none", "no measure"), ("fill100", "tanks 100 %"), ("tanker", None), ("band", None), ("batt24", "battery 24 h"),
+              ("critical", "if a separate circuit existed (hypothetical)"), ("h72", "hydrogen 72 h"), ("h168", "hydrogen 168 h")]
+
+
+def csv_text(R):
+    """The curves as a table: one row per building, curve and hour; share_still_served_pct = n[t] / 1,000 x 100.
+    Exactly what the page draws (R is compute()'s result); the two edges of the tanker band alternate hour by hour."""
+    out = io.StringIO(); w = csv.writer(out, lineterminator="\n"); w.writerow(["t_hours", "measure", "building", "share_still_served_pct"])
+    pct = lambda x: f"{x / NW * 100:.1f}"
+    for bd in R["bld"].values():
+        C = bd["curves"]
+        for key, label in CSV_LABELS:
+            if key == "band":
+                lo, hi = C["tanker"]["env_lo"], C["tanker"]["env_hi"]
+                for t in range(CAP + 1):
+                    w.writerow([t, "tanker band lower edge (arrival 24/48/72)", bd["name"], pct(lo[t])]); w.writerow([t, "tanker band upper edge (arrival 24/48/72)", bd["name"], pct(hi[t])])
+                continue
+            if key not in C: continue
+            if key == "tanker": label = f"tanker, arrival hour {C['tanker']['arrival_h']} (band: 24-72)"
+            for t, x in enumerate(C[key]["n"]): w.writerow([t, label, bd["name"], pct(x)])
+    return out.getvalue()
+
+
 def write(R):
     os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, "survival.json")
     json.dump(R, open(p, "w"), separators=(",", ":")); print("written", os.path.relpath(p, os.path.join(HERE, "..")), round(os.path.getsize(p) / 1e3), "KB")
+    os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
+    with open(CSV_PATH, "w", newline="") as f: f.write(csv_text(R))
+    print("written", os.path.relpath(CSV_PATH, os.path.join(HERE, "..")), round(os.path.getsize(CSV_PATH) / 1e3), "KB")
 
 
 if __name__ == "__main__":

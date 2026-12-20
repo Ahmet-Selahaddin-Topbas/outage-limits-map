@@ -103,7 +103,7 @@ Three published outages were not replayed. Their sources do not state together w
 
 <img src="docs/img/simulation.gif" align="right" width="420" alt="The campus map over the first 120 hours of an outage with no backup added: buildings turn from green to pink as their generator chains run out of fuel">
 
-Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure.
+Without fuel resupply, the buildings **M1-2-3** last a median of **39 hours** (most worlds: 20 to 87 hours). The **Rectorate** lasts **59 hours**. Decisions should rest on the *planning time*, the last hour at which 9 in 10 worlds are still running: **23 hours** for M1-2-3 with no measure. These figures are from the full model; the code in this repository runs on rounded inputs and gives values within the stated differences (see [`results/`](results/) for the table and how to check it).
 
 **Share of worlds in which the Rectorate is still running**
 
@@ -132,7 +132,7 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 | 1, 3 | `docs/` | The panel (`index.html`, one self-contained file), the research file (PDF) and the images used on this page |
 | 4 | `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
 | 4 | `tests/` | All 111 tests, one command |
-| 4 | `results/` | The data behind the survival curves |
+| 4 | `results/` | The data behind the survival curves, and how it is checked against the model |
 | 5 | `journal/` | **What was done and why**, period by period. Each numbered page has a Process Journal (what was done) and Minarai Notes (why, in the author's own words; *minarai* (見習い) means apprentice). The early periods were reconstructed afterwards, so their date ranges are approximate |
 | 6 | `AI_USE.md` | How an AI assistant was used in this project, and where it was not |
 | – | `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
@@ -179,7 +179,9 @@ outage-limits-map/
 │   └── data/campus_pv_rounded.csv
 │
 ├── journal/                               what was done and why, one numbered page per period
-├── results/survival-curves.csv            the data behind the survival curves
+├── results/                               the data behind the survival curves
+│   ├── README.md                          columns, how to check, how it relates to the README numbers
+│   └── survival-curves.csv
 └── tests/run_tests.py                     all tests, one command
 ```
 To regenerate the reference data: `python model/export_map_data.py`, `python model/export_robustness.py` and `python model/export_survival.py` (written to `out/`).
