@@ -128,6 +128,7 @@ The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, th
 | `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
 | `results/` | The data behind the survival curves |
 | `tests/` | All 111 tests, one command |
+| `AI_USE.md` | How an AI assistant was used in this project, and where it was not |
 | `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
 
 ## Run it yourself
