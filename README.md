@@ -15,7 +15,27 @@
   <img alt="version 1.7.1" src="https://img.shields.io/badge/version-1.7.1-lightgrey.svg">
 </p>
 
-Outage Limits Map is a scenario-based limits map. It shows how many hours a campus building keeps its power when the grid is gone for days and nobody can bring fuel, and how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends that time. The outage is run hour by hour. Because the inputs are uncertain, 1,000 possible worlds are sampled and the answer is a distribution, not a single number.
+## Welcome
+
+Thanks for stopping by. This project starts from the earthquake of 6 February 2023 and a simple worry: if an extreme event cuts the grid to the ATÜ campus for days, how well would the campus hold up? ATÜ is the case because it is the author's own university. A Management Information Systems student there wanted to research it and help improve it, and the university opened its documents and its campus to that work. The campus already has rooftop solar (GES), so the project also asks what solar, batteries and hydrogen could add.
+
+You can see the answer in two minutes, follow the reasoning in five, and check every number yourself. Everything here is meant to be opened and checked.
+
+## The question
+
+> When the grid is gone for days after an earthquake and fuel may not arrive, how many hours does each campus building keep its power, and what buys it more time?
+
+Outage Limits Map answers with a distribution, not a single number. Each outage is run hour by hour, and because the inputs are uncertain, 1,000 possible worlds are sampled. It then shows how much each measure (a fuller tank, a tanker rule, a battery, stored hydrogen, using only part of the building) extends the time.
+
+## Start here
+
+| If you want to… | Time | Go to |
+|---|---|---|
+| **See it** | 2 min | Open the [online panel](https://ahmet-selahaddin-topbas.github.io/outage-limits-map/), choose a ready-made scenario and press *Start the outage* |
+| **Understand it** | 5 min | Read [How it works](#how-it-works) and [Key results](#key-results) below |
+| **Check it** | 15 min | Read the [research file](docs/Outage-Limits-Map-Research-File.pdf) and [run the tests](#run-it-yourself) |
+
+## At a glance
 
 | **Project** | Outage Limits Map (v1.7.1): a scenario-based limits map for prolonged grid outages |
 |---|---|
@@ -30,6 +50,23 @@ Outage Limits Map is a scenario-based limits map. It shows how many hours a camp
 <p align="center">
   <img src="docs/img/panel.png" alt="The Outage Limits Map panel at hour 40 of an outage: five settings at the top, the whole campus map below showing which buildings still have power, and the legend on the right" width="700">
 </p>
+
+## What the model does, and what it does not
+
+**It does**
+
+- Run an outage hour by hour: load, generator fuel, tank, battery, solar, hydrogen and water, up to 336 hours
+- Sample 1,000 worlds over load, tank fill and fuel resupply, and report survival curves and a planning time
+- Compare measures side by side on the same worlds
+- Compute seven building groups and the water pump station separately
+
+**It does not**
+
+- Forecast. Results are scenarios, read as a limits map, not as a measurement
+- Claim to match real outage records yet. That comparison is the next step
+- Forecast costs. Cost appears only as a relative ranking
+- Decide for anyone. It supports a decision; it does not make it
+- Publish the original campus records. Inputs here are rounded
 
 ## How it works
 
@@ -76,6 +113,16 @@ The map on the right shows the first 120 hours of an outage with no backup added
 
 The [research file](docs/Outage-Limits-Map-Research-File.pdf) has the method, the decision table, the policy reading and every limit of the study.
 
+## Where things are
+
+| Folder or file | What it holds |
+|---|---|
+| `docs/` | The panel (`index.html`, one self-contained file), the research file (PDF) and the images used on this page |
+| `model/` | The Python engine: hourly ledger, building groups, cost layer, data exports and the rounded campus configuration |
+| `results/` | The data behind the survival curves |
+| `tests/` | All 111 tests, one command |
+| `CITATION.cff`, `LICENSE` | How to cite this work; MIT licence |
+
 ## Run it yourself
 
 **Panel.** Use the [online panel](https://ahmet-selahaddin-topbas.github.io/outage-limits-map/), or run it on your own computer: on this page choose *Code → Download ZIP*, unzip it and double-click `docs/index.html` (one file, no server, works offline). Choose the five settings at the top and press *Start the outage*.
@@ -90,7 +137,7 @@ python tests/run_tests.py
 About two minutes. 111 tests (109 without a browser): the engine's physics, the page's ledger against the full engine, the 520 reference scenarios stored in the page reproduced exactly, the 1,000-world robustness table, the reorder rule and the rounding rules. With Playwright and Chrome installed (`pip install playwright && playwright install chromium`) the page is also run in a real browser; without a browser that test prints `SKIP`.
 
 <details>
-<summary><b>Repository layout</b></summary>
+<summary><b>Full file tree</b></summary>
 
 ```
 outage-limits-map/
